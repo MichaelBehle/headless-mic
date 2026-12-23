@@ -20,68 +20,73 @@
 
 </div>
 
-## Finally, no more cable
+[Deutsche Version](README.de.md)
 
-I bought a Mac mini M4 two years ago. Since then I have wanted one simple thing: use my iPhone as a microphone, without a cable. It never worked. My Mac only showed the iPhone when I plugged it in. Every single time.
+## About
 
-That annoyed me like crazy.
+On a Mac mini, an iPhone is normally available as a microphone only while it is connected with a cable. headless-mic removes that limitation. It runs in the background and makes the iPhone available wirelessly, as a regular macOS input device in every app.
 
-Now I know why it happens, and here is the fix. I still don't get why Apple does it.
-
-Huge thanks to [**Tarek Wasfy**](https://github.com/tarekwasfy01), who built [MacUSBIP](https://github.com/tarekwasfy01/MacUSBIP). Without it, this would not work.
-
-[Deutsch](README.de.md)
+I ran into this problem on my own Mac mini M4 and found a solution with the help of [MacUSBIP](https://github.com/tarekwasfy01/MacUSBIP) by [Tarek Wasfy](https://github.com/tarekwasfy01). The source code is open. Feel free to use it, adapt it and contribute.
 
 ## Installation
 
-First check that your iPhone works as a microphone **with** a cable. You also need macOS 14.2 or newer and Apple's command line tools (`xcode-select --install`).
+**Requirements**
 
-Download the latest release, unzip it, open Terminal in that folder and run:
+- A Mac without a built-in camera and microphone, running macOS 14.2 or later
+- Apple's command line tools: `xcode-select --install`
+- An iPhone that already works as a microphone over a cable
 
-```sh
-zsh install.sh
-```
+**Setup**
 
-Unplug the iPhone, lock it and leave it near your Mac. That's it. It also starts by itself after every login.
+1. Download the latest release and unzip it.
+2. Open Terminal in the unzipped folder and run:
 
-Want to get rid of it? Run `zsh uninstall.sh`.
+   ```sh
+   zsh install.sh
+   ```
+
+3. Unplug the iPhone, lock it and keep it near the Mac.
+
+The iPhone then appears under **System Settings → Sound → Input**. The service starts automatically at login. To remove it, run `zsh uninstall.sh`.
 
 ## How it works
 
-Your Mac mini does find the iPhone. It just hides it, because the Mac has no camera and no microphone of its own. The system log says:
+macOS offers a wireless iPhone only if the Mac has its own camera and microphone. On a Mac without them, the iPhone is detected but not listed. The system log shows the reason:
 
 ```
 skip headless device publishing in non magic, non wired state
 ```
 
-headless-mic pretends that both are there: a silent microphone and a USB camera without a picture. Then macOS shows the iPhone. The sound itself still goes through Apple's own feature.
+headless-mic provides both: a silent audio input and a virtual USB camera without a picture. macOS then lists the iPhone. Audio is still transmitted by Apple's own Continuity feature.
 
 ## FAQ
 
-**Which Macs does it work on?**<br>
-I tested it on my Mac mini M4 with macOS 27.2.1. Other Macs without a camera and microphone may work too. Tell me if yours does.
+**Which Macs are supported?**<br>
+Tested on a Mac mini M4 with macOS 27.2.1. Other Macs without a camera and microphone may work as well. Test reports are welcome.
 
 **Is it safe?**<br>
-It needs no admin password and installs no driver. It records nothing and sends nothing. You build it from this code on your own Mac. The installer downloads one fixed version of MacUSBIP, checks it and runs it locked down: no internet, no access to your files.
+It requires no administrator password and installs no driver or kernel extension. It does not record or send any data. It is compiled from source on your Mac. The installer downloads a fixed MacUSBIP version, verifies its checksum and signature, and runs it in a sandbox without internet access or access to your home folder.
 
-**My iPhone doesn't show up.**<br>
-Same Apple Account on both, Wi-Fi and Bluetooth on, iPhone locked and nearby, no AirPlay or Sidecar running. See [Apple's list](https://support.apple.com/102546).
+**The iPhone does not appear.**<br>
+Make sure both devices use the same Apple Account, Wi-Fi and Bluetooth are on, the iPhone is locked and nearby, and the Mac is not using AirPlay or Sidecar. See [Apple's requirements](https://support.apple.com/102546).
 
-**It worked, now it's gone.**<br>
-Someone probably tapped "Disconnect" on the iPhone. Plug the cable in once, unplug it, lock the iPhone.
+**The iPhone has disappeared.**<br>
+This happens after tapping "Disconnect" on the iPhone. Connect the cable once, unplug it and lock the iPhone.
 
-**Will it work forever?**<br>
-I don't know. A macOS update could break it.
+**Will it keep working after macOS updates?**<br>
+This cannot be guaranteed. An update may change the behavior headless-mic relies on.
 
-**Can I ship this in my own app?**<br>
-Not as it is. The camera uses a [USB test ID](https://pid.codes/1209/0001/) that must not be used in finished products.
+**Can I redistribute it as a prebuilt app?**<br>
+Not in its current form. The virtual camera uses a [USB test ID](https://pid.codes/1209/0001/) that is not intended for distributed products.
 
 ## Credits
 
-**Thank you, [Tarek Wasfy](https://github.com/tarekwasfy01)!** To connect a pretend USB camera, you need a special permission from Apple. [MacUSBIP](https://github.com/tarekwasfy01/MacUSBIP) has it, and it is open source. That was the missing piece. If this helped you, please leave a star there too.
+Special thanks to [**Tarek Wasfy**](https://github.com/tarekwasfy01) for [**MacUSBIP**](https://github.com/tarekwasfy01/MacUSBIP). Connecting a virtual USB device to macOS requires a special entitlement from Apple. MacUSBIP provides this as open source, and headless-mic would not be possible without it. If this project helps you, please consider starring MacUSBIP too.
 
-Built with help from Claude. The download symbol is from [Lucide](https://lucide.dev), see [THIRD-PARTY.md](THIRD-PARTY.md).
+Developed with the help of Claude. Download symbol from [Lucide](https://lucide.dev), see [THIRD-PARTY.md](THIRD-PARTY.md).
 
-headless-mic is under the [MIT license](LICENSE). MacUSBIP is a separate project under the BSD 2-Clause license.
+## License
+
+Released under the [MIT license](LICENSE). MacUSBIP is a separate project under the BSD 2-Clause license.
 
 <sub>headless-mic is an independent project and has not been authorized, sponsored, or otherwise approved by Apple Inc. Mac, Mac mini, macOS and iPhone are trademarks of Apple Inc.</sub>
