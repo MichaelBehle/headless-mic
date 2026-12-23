@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+<defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF6FD"/><stop offset="1" stop-color="#E6E3F8"/></linearGradient></defs>
+<rect width="640" height="400" fill="url(#b)"/>
+<text x="320" y="66" text-anchor="middle" font-family="Helvetica Neue, Helvetica" font-size="24" font-weight="600" fill="#23304A">Drag the app to Applications</text>
+<g fill="none" stroke="#4277DC" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M276 205h84"/><path d="M336 179l26 26-26 26"/></g>
+<text x="320" y="352" text-anchor="middle" font-family="Helvetica Neue, Helvetica" font-size="15" fill="#4C5870">Then open it there and turn on the switch.</text>
+</svg>

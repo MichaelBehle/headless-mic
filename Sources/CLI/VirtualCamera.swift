@@ -90,8 +90,8 @@ enum VirtualCamera {
         }
         guard transmit(fd, [1, 0x11, 0, 3] + be32(0) + info) else { return }
         lock.withLock { sessions += 1 }
-        print("\(Date()) Camera: connected")
-        defer { lock.withLock { sessions -= 1 }; print("\(Date()) Camera: disconnected") }
+        note("Camera: connected")
+        defer { lock.withLock { sessions -= 1 }; note("Camera: disconnected") }
         while let r = receive(fd, 48) {
             let seq = read32(r, 4), direction = read32(r, 12), endpoint = read32(r, 16)
             switch read32(r, 0) {
@@ -120,7 +120,7 @@ enum VirtualCamera {
         var a = sockaddr_in()
         a.sin_family = sa_family_t(AF_INET); a.sin_port = port.bigEndian; a.sin_addr.s_addr = inet_addr("127.0.0.1")
         let ok = withUnsafePointer(to: &a) { $0.withMemoryRebound(to: sockaddr.self, capacity: 1) { bind(s, $0, socklen_t(MemoryLayout<sockaddr_in>.size)) } }
-        guard ok == 0, listen(s, 4) == 0 else { print("Camera: port \(port) is already in use"); close(s); return false }
+        guard ok == 0, listen(s, 4) == 0 else { note("Camera: port \(port) is already in use"); close(s); return false }
         Thread.detachNewThread {
             while true {
                 let c = accept(s, nil, nil)

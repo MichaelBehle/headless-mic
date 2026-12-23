@@ -17,5 +17,5 @@ body:
     id: what
     attributes:
       label: What happens?
-      description: If you paste the output of --list or the log, remove your name and device IDs first.
+      description: If you paste the output of "headless-mic devices" or the log, remove your name and device IDs first.
     validations: {required: true}
