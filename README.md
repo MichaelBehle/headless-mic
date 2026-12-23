@@ -28,9 +28,27 @@ I ran into this problem on my own Mac mini M4 and found a solution with the help
 
 ## Installation
 
-You need a Mac without a built-in camera and microphone, running macOS 14.2 or later, and an iPhone that already works as a microphone over a cable.
+**Before you start**
 
-A ready-made app for download will follow. Until then, headless-mic is built from source in one step. It requires Apple's command line tools (`xcode-select --install`).
+- A Mac without a built-in camera and microphone, for example a Mac mini, with macOS 14.2 or later
+- An iPhone with the same Apple Account as the Mac, and Wi-Fi and Bluetooth turned on for both
+- The iPhone already works as a microphone when it is connected with a cable. Try this first.
+
+A ready-made app for download will follow. Until then, you build it yourself with a few commands. No programming is needed.
+
+**1. Install Apple's command line tools**
+
+Open the **Terminal** app on your Mac, paste this line and press Return:
+
+```sh
+xcode-select --install
+```
+
+Confirm the window that appears and wait until the installation is finished. If the tools are already installed, continue with step 2.
+
+**2. Install headless-mic**
+
+Paste these lines into Terminal and press Return:
 
 ```sh
 git clone https://github.com/MichaelBehle/headless-mic.git
@@ -38,15 +56,32 @@ cd headless-mic
 zsh build.sh --install
 ```
 
-This installs **Headless Mic** in your Applications folder and turns it on.
+This builds the app **Headless Mic**, copies it to your Applications folder and turns it on.
+
+**3. Unplug the iPhone**
+
+Disconnect the cable, lock the iPhone and keep it near the Mac. Open **Headless Mic** from your Applications folder. It shows **Ready** as soon as the iPhone is available.
 
 <img src="assets/app.png" width="420" alt="Headless Mic with the switch turned on and the status Ready">
 
-The app tells you when to unplug the iPhone and when it is ready. Close the window to keep the app in the menu bar only. The microphone stays on, even if you quit the app, and starts automatically at login.
+**4. Choose the microphone**
 
-**Uninstall**
+Open **System Settings → Sound → Input** and select your iPhone. Some apps have their own microphone setting. Select the iPhone there as well.
 
-Turn off the switch and move the app to the Trash.
+That's it. You can close the window. The microphone stays on, even if you quit the app, and starts automatically at login.
+
+### Update
+
+Run this in the `headless-mic` folder you downloaded in step 2:
+
+```sh
+git pull
+zsh build.sh --install
+```
+
+### Uninstall
+
+Turn off the switch in the app, then move **Headless Mic** and the downloaded `headless-mic` folder to the Trash.
 
 ## Command line
 

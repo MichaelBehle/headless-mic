@@ -28,9 +28,27 @@ Ich bin an meinem eigenen Mac mini M4 auf dieses Problem gestoßen und habe mit 
 
 ## Installation
 
-Benötigt werden ein Mac ohne eingebaute Kamera und Mikrofon mit macOS 14.2 oder neuer und ein iPhone, das per Kabel bereits als Mikrofon funktioniert.
+**Das wird gebraucht**
 
-Eine fertige App zum Herunterladen folgt. Bis dahin wird headless-mic in einem Schritt aus dem Quellcode gebaut. Dafür werden Apples Kommandozeilen-Werkzeuge gebraucht (`xcode-select --install`).
+- Ein Mac ohne eingebaute Kamera und Mikrofon, zum Beispiel ein Mac mini, mit macOS 14.2 oder neuer
+- Ein iPhone mit demselben Apple Account wie der Mac, WLAN und Bluetooth sind auf beiden Geräten an
+- Das iPhone funktioniert per Kabel bereits als Mikrofon. Das bitte zuerst ausprobieren.
+
+Eine fertige App zum Herunterladen folgt. Bis dahin wird sie mit wenigen Befehlen selbst gebaut. Programmierkenntnisse sind nicht nötig.
+
+**1. Apples Kommandozeilen-Werkzeuge installieren**
+
+Am Mac das Programm **Terminal** öffnen, diese Zeile einfügen und die Eingabetaste drücken:
+
+```sh
+xcode-select --install
+```
+
+Das Fenster bestätigen, das sich öffnet, und warten, bis die Installation fertig ist. Sind die Werkzeuge schon vorhanden, geht es mit Schritt 2 weiter.
+
+**2. headless-mic installieren**
+
+Diese Zeilen ins Terminal einfügen und die Eingabetaste drücken:
 
 ```sh
 git clone https://github.com/MichaelBehle/headless-mic.git
@@ -38,15 +56,32 @@ cd headless-mic
 zsh build.sh --install
 ```
 
-Danach liegt **Headless Mic** im Ordner „Programme“ und ist eingeschaltet.
+Das baut die App **Headless Mic**, legt sie in den Ordner „Programme“ und schaltet sie ein.
+
+**3. Kabel abziehen**
+
+Das Kabel abziehen, das iPhone sperren und in der Nähe des Macs liegen lassen. **Headless Mic** im Ordner „Programme“ öffnen. Dort steht **Bereit**, sobald das iPhone verfügbar ist.
 
 <img src="assets/app-de.png" width="420" alt="Headless Mic mit eingeschaltetem Schalter und dem Status Bereit">
 
-Die App zeigt an, wann das Kabel abgezogen werden kann und wann das iPhone bereit ist. Wird das Fenster geschlossen, bleibt die App nur in der Menüleiste. Das Mikrofon bleibt an, auch wenn die App beendet wird, und startet bei jeder Anmeldung automatisch.
+**4. Mikrofon auswählen**
 
-**Entfernen**
+**Systemeinstellungen → Ton → Eingabe** öffnen und das iPhone auswählen. Manche Apps haben eine eigene Mikrofon-Einstellung. Dort ebenfalls das iPhone auswählen.
 
-Schalter ausschalten und die App in den Papierkorb legen.
+Fertig. Das Fenster kann geschlossen werden. Das Mikrofon bleibt an, auch wenn die App beendet wird, und startet bei jeder Anmeldung automatisch.
+
+### Aktualisieren
+
+Im Ordner `headless-mic`, der in Schritt 2 geladen wurde, ausführen:
+
+```sh
+git pull
+zsh build.sh --install
+```
+
+### Entfernen
+
+Den Schalter in der App ausschalten, dann **Headless Mic** und den geladenen Ordner `headless-mic` in den Papierkorb legen.
 
 ## Terminal
 

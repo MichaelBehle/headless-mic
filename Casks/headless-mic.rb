@@ -1,3 +1,4 @@
+# Not usable yet: the first release with a ready-made app will follow.
 cask "headless-mic" do
   version "0.1.0"
   sha256 "15712d153bc6ea46e73ffdfee67658c6fd13e47695f39e04799edc1280ca4513"
