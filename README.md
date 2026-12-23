@@ -12,8 +12,6 @@
 <img src="https://img.shields.io/badge/Price-Free-8957E5" alt="Price: Free">
 </p>
 
-<a href="https://github.com/MichaelBehle/headless-mic/releases/latest/download/Headless-Mic.dmg"><img src="assets/download.svg" height="54" alt="Download latest release"></a>
-
 <p><a href="#installation">Installation</a> · <a href="#command-line">Command line</a> · <a href="#how-it-works">How it works</a> · <a href="#faq">FAQ</a> · <a href="#credits">Credits</a></p>
 
 <img src="assets/banner.svg" width="100%" alt="An iPhone sends sound wirelessly to a Mac mini">
@@ -32,27 +30,7 @@ I ran into this problem on my own Mac mini M4 and found a solution with the help
 
 You need a Mac without a built-in camera and microphone, running macOS 14.2 or later, and an iPhone that already works as a microphone over a cable.
 
-**App**
-
-1. [Download Headless Mic](https://github.com/MichaelBehle/headless-mic/releases/latest/download/Headless-Mic.dmg) and open the file.
-2. Drag the app to **Applications** and open it there.
-3. Turn on the switch.
-
-<img src="assets/app.png" width="420" alt="Headless Mic with the switch turned on and the status Ready">
-
-The app tells you when to unplug the iPhone and when it is ready. Close the window to keep the app in the menu bar only. The microphone stays on, even if you quit the app, and starts automatically at login.
-
-**Homebrew**
-
-```sh
-brew tap michaelbehle/headless-mic https://github.com/MichaelBehle/headless-mic
-brew install --cask michaelbehle/headless-mic/headless-mic
-headless-mic on
-```
-
-**From source**
-
-Requires Apple's command line tools (`xcode-select --install`).
+A ready-made app for download will follow. Until then, headless-mic is built from source in one step. It requires Apple's command line tools (`xcode-select --install`).
 
 ```sh
 git clone https://github.com/MichaelBehle/headless-mic.git
@@ -60,13 +38,19 @@ cd headless-mic
 zsh build.sh --install
 ```
 
+This installs **Headless Mic** in your Applications folder and turns it on.
+
+<img src="assets/app.png" width="420" alt="Headless Mic with the switch turned on and the status Ready">
+
+The app tells you when to unplug the iPhone and when it is ready. Close the window to keep the app in the menu bar only. The microphone stays on, even if you quit the app, and starts automatically at login.
+
 **Uninstall**
 
-Turn off the switch and move the app to the Trash, or run `brew uninstall --cask headless-mic`.
+Turn off the switch and move the app to the Trash.
 
 ## Command line
 
-Homebrew adds the `headless-mic` command. Without Homebrew, it is located at `/Applications/Headless Mic.app/Contents/MacOS/headless-mic`.
+The `headless-mic` command is part of the app and located at `/Applications/Headless Mic.app/Contents/MacOS/headless-mic`.
 
 | Command | Description |
 |---|---|

@@ -12,8 +12,6 @@
 <img src="https://img.shields.io/badge/Price-Free-8957E5" alt="Price: Free">
 </p>
 
-<a href="https://github.com/MichaelBehle/headless-mic/releases/latest/download/Headless-Mic.dmg"><img src="assets/download-de.svg" height="54" alt="Neueste Version laden"></a>
-
 <p><a href="#installation">Installation</a> · <a href="#terminal">Terminal</a> · <a href="#so-funktioniert-es">So funktioniert es</a> · <a href="#fragen">Fragen</a> · <a href="#danke">Danke</a></p>
 
 <img src="assets/banner.svg" width="100%" alt="Ein iPhone überträgt Ton ohne Kabel an einen Mac mini">
@@ -32,27 +30,7 @@ Ich bin an meinem eigenen Mac mini M4 auf dieses Problem gestoßen und habe mit 
 
 Benötigt werden ein Mac ohne eingebaute Kamera und Mikrofon mit macOS 14.2 oder neuer und ein iPhone, das per Kabel bereits als Mikrofon funktioniert.
 
-**App**
-
-1. [Headless Mic laden](https://github.com/MichaelBehle/headless-mic/releases/latest/download/Headless-Mic.dmg) und die Datei öffnen.
-2. Die App in den Ordner **Programme** ziehen und dort öffnen.
-3. Den Schalter einschalten.
-
-<img src="assets/app-de.png" width="420" alt="Headless Mic mit eingeschaltetem Schalter und dem Status Bereit">
-
-Die App zeigt an, wann das Kabel abgezogen werden kann und wann das iPhone bereit ist. Wird das Fenster geschlossen, bleibt die App nur in der Menüleiste. Das Mikrofon bleibt an, auch wenn die App beendet wird, und startet bei jeder Anmeldung automatisch.
-
-**Homebrew**
-
-```sh
-brew tap michaelbehle/headless-mic https://github.com/MichaelBehle/headless-mic
-brew install --cask michaelbehle/headless-mic/headless-mic
-headless-mic on
-```
-
-**Aus dem Quellcode**
-
-Dafür werden Apples Kommandozeilen-Werkzeuge gebraucht (`xcode-select --install`).
+Eine fertige App zum Herunterladen folgt. Bis dahin wird headless-mic in einem Schritt aus dem Quellcode gebaut. Dafür werden Apples Kommandozeilen-Werkzeuge gebraucht (`xcode-select --install`).
 
 ```sh
 git clone https://github.com/MichaelBehle/headless-mic.git
@@ -60,13 +38,19 @@ cd headless-mic
 zsh build.sh --install
 ```
 
+Danach liegt **Headless Mic** im Ordner „Programme“ und ist eingeschaltet.
+
+<img src="assets/app-de.png" width="420" alt="Headless Mic mit eingeschaltetem Schalter und dem Status Bereit">
+
+Die App zeigt an, wann das Kabel abgezogen werden kann und wann das iPhone bereit ist. Wird das Fenster geschlossen, bleibt die App nur in der Menüleiste. Das Mikrofon bleibt an, auch wenn die App beendet wird, und startet bei jeder Anmeldung automatisch.
+
 **Entfernen**
 
-Schalter ausschalten und die App in den Papierkorb legen, oder `brew uninstall --cask headless-mic` ausführen.
+Schalter ausschalten und die App in den Papierkorb legen.
 
 ## Terminal
 
-Homebrew richtet den Befehl `headless-mic` ein. Ohne Homebrew liegt er unter `/Applications/Headless Mic.app/Contents/MacOS/headless-mic`.
+Der Befehl `headless-mic` gehört zur App und liegt unter `/Applications/Headless Mic.app/Contents/MacOS/headless-mic`.
 
 | Befehl | Beschreibung |
 |---|---|

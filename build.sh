@@ -2,11 +2,11 @@
 # Builds "Headless Mic.app" from source. Needs only Apple's command line tools.
 #   zsh build.sh            build into ./build
 #   zsh build.sh --install  build, copy to /Applications and turn it on
-# SIGN_IDENTITY signs with a Developer ID certificate, otherwise the app is signed for this Mac only.
+# The app is signed ad hoc, without a developer certificate. MacUSBIP keeps its original signature.
 # APPS_DIR installs into a different folder.
 set -eu
 SRC=${0:A:h}; OUT=${BUILD_DIR:-$SRC/build}; APP="$OUT/Headless Mic.app"
-APPS=${APPS_DIR:-/Applications}; SIGN=${SIGN_IDENTITY:--}
+APPS=${APPS_DIR:-/Applications}
 VERSION=0.1.58
 URL=https://github.com/tarekwasfy01/MacUSBIP/releases/download/v$VERSION/MacUSBIP-$VERSION-app.zip
 SHA=20f7db26328f14b6a7015dba9518f9d01e635b1c56d8a33990a17f543e3bc941
@@ -42,9 +42,8 @@ codesign --verify --deep --strict -R '=anchor apple generic and certificate leaf
 
 print "3/3 Signing"
 xattr -cr "$APP"
-flags=(--force --options runtime); [[ $SIGN == - ]] || flags+=(--timestamp)
-codesign $flags --sign "$SIGN" --identifier io.github.michaelbehle.headless-mic.agent "$APP/Contents/MacOS/headless-mic"
-codesign $flags --sign "$SIGN" "$APP"
+codesign --force --options runtime --sign - --identifier io.github.michaelbehle.headless-mic.agent "$APP/Contents/MacOS/headless-mic"
+codesign --force --options runtime --sign - "$APP"
 codesign --verify --deep --strict "$APP"
 print "Built: $APP"
 
