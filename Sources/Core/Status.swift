@@ -60,6 +60,11 @@ enum Switch {
             for _ in 0..<20 where Status.current().running { Thread.sleep(forTimeInterval: 0.3) }
         }
         if agent.status != .enabled { try agent.register() }
+        // macOS remembers the signature of the previous copy. A copy signed differently only starts after registering twice.
+        for _ in 0..<20 where agent.status == .enabled && !Status.current().running { Thread.sleep(forTimeInterval: 0.5) }
+        if agent.status == .enabled, !Status.current().running {
+            try agent.unregister(); Thread.sleep(forTimeInterval: 1); try agent.register()
+        }
     }
     static func off() throws { if agent.status != .notRegistered, agent.status != .notFound { try agent.unregister() } }
 }

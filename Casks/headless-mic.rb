@@ -1,6 +1,6 @@
 cask "headless-mic" do
   version "0.1.0"
-  sha256 "23dbac96f31b2e58e48b4ac25935634677a4690c03ab3452b437244c415f429e"
+  sha256 "0138d14e143b4084e87c30ea9b02ed21712f98bc3f1095864aed331ae32b5a7c"
 
   url "https://github.com/MichaelBehle/headless-mic/releases/download/v#{version}/Headless-Mic.dmg"
   name "Headless Mic"
