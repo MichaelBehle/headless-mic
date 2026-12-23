@@ -10,6 +10,7 @@ let repository = "https://github.com/MichaelBehle/headless-mic"
     @Published private(set) var status = Status.current()
     @Published private(set) var busy = false
     @Published private(set) var failure: String?
+    @Published var newVersion: String?
     @Published private(set) var opensAtLogin = SMAppService.mainApp.status == .enabled
     @Published var showsMenuBarIcon = UserDefaults.standard.object(forKey: "showsMenuBarIcon") as? Bool ?? true {
         didSet { UserDefaults.standard.set(showsMenuBarIcon, forKey: "showsMenuBarIcon") }

@@ -49,3 +49,4 @@
 "window" = "Fenster";
 "minimize" = "Im Dock ablegen";
 "close" = "Schließen";
+"updates.get" = "Version %@ laden …";

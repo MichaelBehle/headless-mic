@@ -21,18 +21,19 @@ import SwiftUI
     func applicationDidFinishLaunching(_ notification: Notification) {
         model.$showsMenuBarIcon.sink { [weak self] in self?.showMenuBarItem($0) }.store(in: &observers)
         model.objectWillChange.receive(on: RunLoop.main).sink { [weak self] _ in self?.updateMenuBarItem() }.store(in: &observers)
-        // Opened by macOS at login: stay in the menu bar and do not show a window.
+        // Opened by macOS at login: stay in the menu bar and do not show a window. The uptime covers a restart,
+        // in case macOS does not say that it was a login.
         let event = NSAppleEventManager.shared().currentAppleEvent
         let atLogin = event?.eventID == kAEOpenApplication && event?.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem
-        if atLogin, model.showsMenuBarIcon { model.windowVisible = false; NSApp.setActivationPolicy(.accessory) } else { showWindow() }
-        if model.checksForUpdates { Updates.checkQuietly() }
+            || model.opensAtLogin && ProcessInfo.processInfo.systemUptime < 120
+        if atLogin, model.showsMenuBarIcon { model.windowVisible = false } else { showWindow() }
+        if model.checksForUpdates { Updates.checkQuietly(model) }
         // Give the service time to start at login, then replace one that was left behind by an update.
         DispatchQueue.main.asyncAfter(deadline: .now() + 8) { [model] in
             if !model.busy, !model.mustBeMoved, Switch.needsRestart { model.turn(true) }
         }
     }
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool { showWindow(); return true }
-    func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool { true }
 
     @objc private func showWindow() {
         if window == nil { window = makeWindow(ContentView(model: model), title: "Headless Mic", name: "main") }
@@ -45,7 +46,7 @@ import SwiftUI
     private func makeWindow(_ view: some View, title: String, name: String) -> NSWindow {
         let w = NSWindow(contentViewController: NSHostingController(rootView: view))
         w.title = title; w.styleMask = name == "main" ? [.titled, .closable, .miniaturizable] : [.titled, .closable]
-        w.isReleasedWhenClosed = false; w.delegate = self
+        w.isReleasedWhenClosed = false; w.isRestorable = false; w.delegate = self
         w.center(); w.setFrameAutosaveName(name)
         return w
     }
@@ -68,7 +69,7 @@ import SwiftUI
     private func showMenuBarItem(_ show: Bool) {
         if !show { item.map(NSStatusBar.system.removeStatusItem); item = nil; return }
         guard item == nil else { return }
-        let new = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength), menu = NSMenu()
+        let new = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength), menu = NSMenu()
         menu.delegate = self; new.menu = menu; item = new
         updateMenuBarItem()
     }
@@ -88,7 +89,8 @@ import SwiftUI
         add(menu, t("menu.open"), #selector(showWindow))
         add(menu, t("open.sound"), #selector(openSound))
         add(menu, t("settings.menu"), #selector(showSettings), ",")
-        add(menu, t("updates.menu"), #selector(checkForUpdates))
+        if let version = model.newVersion { add(menu, String(format: t("updates.get"), version), #selector(openDownload)) }
+        else { add(menu, t("updates.menu"), #selector(checkForUpdates)) }
         menu.addItem(.separator())
         add(menu, t("quit"), #selector(NSApplication.terminate(_:)), "q", target: NSApp)
     }
@@ -126,7 +128,8 @@ import SwiftUI
 
     @objc private func toggle() { model.turn(!model.isOn) }
     @objc private func about() { NSApp.activate(ignoringOtherApps: true); showAbout() }
-    @objc private func checkForUpdates() { Task { await Updates.check(quiet: false) } }
+    @objc private func checkForUpdates() { Task { await Updates.check(model, quiet: false) } }
+    @objc private func openDownload() { open(repository + "/releases/latest") }
     @objc private func openSound() { open("x-apple.systempreferences:com.apple.Sound-Settings.extension?input") }
     @objc private func openHelp() { open(repository + "#faq") }
     @objc private func openIssues() { open(repository + "/issues") }

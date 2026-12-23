@@ -49,3 +49,4 @@
 "window" = "Window";
 "minimize" = "Minimize";
 "close" = "Close";
+"updates.get" = "Download Version %@ …";
