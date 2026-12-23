@@ -1,3 +1,5 @@
+<img src="assets/icon.svg" width="96" alt="">
+
 # headless-mic
 
 **Use your iPhone as a wireless microphone on a Mac mini. No cable, no extra hardware, no iPhone app.**
@@ -98,6 +100,6 @@ In the list, `ccwl` is an iPhone that is connected wirelessly.
 
 ## License
 
-[MIT](LICENSE). MacUSBIP is a separate project by Tarek Wasfy under the BSD 2-Clause license. It is downloaded from its own release page and is not part of this repository.
+[MIT](LICENSE). MacUSBIP is a separate project by Tarek Wasfy under the BSD 2-Clause license. It is downloaded from its own release page and is not part of this repository. The microphone symbol comes from [Lucide](https://lucide.dev), see [THIRD-PARTY.md](THIRD-PARTY.md).
 
 headless-mic is an independent project and has not been authorized, sponsored, or otherwise approved by Apple Inc. Mac, Mac mini, macOS and iPhone are trademarks of Apple Inc.

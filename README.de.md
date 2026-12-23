@@ -1,3 +1,5 @@
+<img src="assets/icon.svg" width="96" alt="">
+
 # headless-mic
 
 **Das iPhone als kabelloses Mikrofon am Mac mini. Ohne Kabel, ohne Zusatzgerät, ohne iPhone-App.**
