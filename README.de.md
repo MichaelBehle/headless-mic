@@ -40,7 +40,7 @@ Benötigt werden ein Mac ohne eingebaute Kamera und Mikrofon mit macOS 14.2 oder
 
 <img src="assets/app-de.png" width="420" alt="Headless Mic mit eingeschaltetem Schalter und dem Status Bereit">
 
-Die App zeigt an, wann das Kabel abgezogen werden kann und wann das iPhone bereit ist. Danach lässt sich das Fenster schließen. Das Mikrofon bleibt an und startet bei jeder Anmeldung automatisch.
+Die App zeigt an, wann das Kabel abgezogen werden kann und wann das iPhone bereit ist. Wird das Fenster geschlossen, bleibt die App nur in der Menüleiste. Das Mikrofon bleibt an, auch wenn die App beendet wird, und startet bei jeder Anmeldung automatisch.
 
 **Homebrew**
 
@@ -92,7 +92,7 @@ headless-mic stellt beides bereit: einen stummen Audioeingang und eine virtuelle
 Getestet auf einem Mac mini M4 mit macOS 27.2.1. Andere Macs ohne Kamera und Mikrofon können ebenfalls funktionieren. Rückmeldungen sind willkommen.
 
 **Ist es sicher?**<br>
-Es braucht kein Administrator-Passwort und installiert weder Treiber noch Kernel-Erweiterung. Es zeichnet nichts auf und sendet keine Daten. MacUSBIP ist in einer festen, signierten Version enthalten und läuft abgeschottet, ohne Internet und ohne Zugriff auf den Benutzerordner.
+Es braucht kein Administrator-Passwort und installiert weder Treiber noch Kernel-Erweiterung. Es zeichnet nichts auf und sendet keine persönlichen Daten. Einmal am Tag fragt die App bei GitHub nach der neuesten Version. Das lässt sich in den Einstellungen abschalten. MacUSBIP ist in einer festen, signierten Version enthalten und läuft abgeschottet, ohne Internet und ohne Zugriff auf den Benutzerordner.
 
 **Das iPhone erscheint nicht.**<br>
 Beide Geräte brauchen denselben Apple Account, WLAN und Bluetooth müssen an sein, das iPhone muss gesperrt in der Nähe liegen, und der Mac darf weder AirPlay noch Sidecar verwenden. Siehe [Apples Voraussetzungen](https://support.apple.com/102546).

@@ -11,6 +11,7 @@ func runEngine(client path: String) -> Never {
     }
 
     guard VirtualCamera.start() else { exit(1) }
+    UserDefaults.standard.set(appVersion, forKey: "serviceVersion")
 
     // Remove what a crashed run left behind: our own audio device and our own USB client.
     for d in devices() where text(d, kAudioDevicePropertyDeviceUID) == silentInputUID {

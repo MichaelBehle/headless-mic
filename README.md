@@ -40,7 +40,7 @@ You need a Mac without a built-in camera and microphone, running macOS 14.2 or l
 
 <img src="assets/app.png" width="420" alt="Headless Mic with the switch turned on and the status Ready">
 
-The app tells you when to unplug the iPhone and when it is ready. You can then close the window. The microphone stays on and starts automatically at login.
+The app tells you when to unplug the iPhone and when it is ready. Close the window to keep the app in the menu bar only. The microphone stays on, even if you quit the app, and starts automatically at login.
 
 **Homebrew**
 
@@ -92,7 +92,7 @@ headless-mic provides both: a silent audio input and a virtual USB camera withou
 Tested on a Mac mini M4 with macOS 27.2.1. Other Macs without a camera and microphone may work as well. Test reports are welcome.
 
 **Is it safe?**<br>
-It requires no administrator password and installs no driver or kernel extension. It does not record or send any data. It includes a fixed, signed version of MacUSBIP and runs it in a sandbox without internet access or access to your home folder.
+It requires no administrator password and installs no driver or kernel extension. It does not record anything and sends no personal data. Once a day, the app asks GitHub for the latest version. You can turn this off in the settings. It includes a fixed, signed version of MacUSBIP and runs it in a sandbox without internet access or access to your home folder.
 
 **The iPhone does not appear.**<br>
 Make sure both devices use the same Apple Account, Wi-Fi and Bluetooth are on, the iPhone is locked and nearby, and the Mac is not using AirPlay or Sidecar. See [Apple's requirements](https://support.apple.com/102546).

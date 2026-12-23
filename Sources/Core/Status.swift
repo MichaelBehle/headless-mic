@@ -50,9 +50,15 @@ enum Switch {
     static var mustBeMoved: Bool {
         (try? Bundle.main.bundleURL.resourceValues(forKeys: [.volumeIsReadOnlyKey]).volumeIsReadOnly) ?? false
     }
+    /// After an update, macOS keeps the old service running or does not load the new one.
+    static var needsRestart: Bool {
+        agent.status == .enabled && (!Status.current().running || UserDefaults.standard.string(forKey: "serviceVersion") != appVersion)
+    }
     static func on() throws {
-        // Registered but not loaded happens after an update. Registering again loads the new version.
-        if agent.status == .enabled, !Status.current().running { try? agent.unregister(); Thread.sleep(forTimeInterval: 1) }
+        if needsRestart {
+            try? agent.unregister()
+            for _ in 0..<20 where Status.current().running { Thread.sleep(forTimeInterval: 0.3) }
+        }
         if agent.status != .enabled { try agent.register() }
     }
     static func off() throws { if agent.status != .notRegistered, agent.status != .notFound { try agent.unregister() } }

@@ -15,6 +15,7 @@
 <key>LSMinimumSystemVersion</key><string>14.2</string>
 <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
 <key>NSHighResolutionCapable</key><true/>
+<key>LSMultipleInstancesProhibited</key><true/>
 <key>NSHumanReadableCopyright</key><string>MIT License</string>
 <key>NSAudioCaptureUsageDescription</key><string>Headless Mic provides a silent audio input so that macOS offers your iPhone. It does not record anything.</string>
 </dict></plist>
