@@ -1,6 +1,6 @@
 # Third-party material
 
-The microphone symbol in `assets/` is the "mic" icon from [Lucide](https://github.com/lucide-icons/lucide).
+The download symbol in `assets/` is based on the "download" icon from [Lucide](https://github.com/lucide-icons/lucide).
 
 ```
 ISC License

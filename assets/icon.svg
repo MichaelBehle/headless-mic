@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="headless-mic">
-<!-- Microphone symbol: Lucide (https://lucide.dev), ISC License, see THIRD-PARTY.md -->
-<rect width="256" height="256" rx="56" fill="#17324D"/>
-<g transform="translate(52 52) scale(6.3333)" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="headless-mic logo">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FB4EC"/><stop offset=".55" stop-color="#4277DC"/><stop offset="1" stop-color="#5140C4"/></linearGradient>
+<linearGradient id="silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7F9FC"/><stop offset="1" stop-color="#C3CBDA"/></linearGradient></defs>
+<rect width="256" height="256" rx="58" fill="url(#bg)"/>
+<g fill="none" stroke="#BFE9FF" stroke-width="7" stroke-linecap="round"><path d="M70 46q-26 30 0 60"/><path d="M186 46q26 30 0 60"/></g>
+<rect x="108" y="30" width="40" height="68" rx="20" fill="#fff"/>
+<g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"><path d="M88 80v6a40 40 0 0 0 80 0v-6"/><path d="M128 126v13"/><path d="M106 141h44"/></g>
+<rect x="34" y="160" width="188" height="62" rx="17" fill="url(#silver)"/>
+<path d="M50 205h156" stroke="#97A3B8" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="189" r="4.5" fill="#4C5870"/>
 </svg>
