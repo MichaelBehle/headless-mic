@@ -24,7 +24,7 @@
 
 On a Mac mini, an iPhone is normally available as a microphone only while it is connected with a cable. headless-mic removes that limitation. It runs in the background and makes the iPhone available wirelessly, as a regular macOS input device in every app.
 
-I ran into this problem on my own Mac mini M4 and found a solution with the help of [MacUSBIP](https://github.com/tarekwasfy01/MacUSBIP) by [Tarek Wasfy](https://github.com/tarekwasfy01). The source code is open. Feel free to use it, adapt it and contribute.
+I ran into this problem on my own Mac mini M4 and found a solution with the help of [MacUSBIP](https://github.com/tarekwasfy01/MacUSBIP) by [Tarek Wasfy](https://github.com/tarekwasfy01). The source code is open. Feel free to use it, adapt it and [contribute](CONTRIBUTING.md).
 
 ## Installation
 
